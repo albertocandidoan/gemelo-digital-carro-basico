@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cw2krfnbqgvus"]
+
+[ext_resource type="Script" uid="uid://b1hkrwqq5en6t" path="res://Carro_Basico.cs" id="1_wtcfe"]
+
+[node name="Escena_Carro_Basico" type="Node2D" unique_id=1539808760]
+script = ExtResource("1_wtcfe")
