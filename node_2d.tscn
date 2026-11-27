@@ -8,7 +8,7 @@
 size = Vector2(80, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_adcir"]
-size = Vector2(10, 60)
+size = Vector2(10, 20)
 
 [node name="Escena_Carro_Basico" type="Node2D" unique_id=1539808760]
 script = ExtResource("1_wtcfe")
@@ -28,29 +28,29 @@ color = Color(2.695322e-06, 0.7927728, 0.85859853, 1)
 shape = SubResource("RectangleShape2D_0hol4")
 
 [node name="SensorDer" type="Area2D" parent="." unique_id=1973784476]
-position = Vector2(700, 300)
+position = Vector2(700, 325)
 script = ExtResource("3_epypp")
 VariablePLC = "MAIN.Carro.i_FinalCarreraDerecha"
 
 [node name="ColorRect" type="ColorRect" parent="SensorDer" unique_id=435022696]
 offset_left = -5.0
-offset_top = -30.0
+offset_top = -10.0
 offset_right = 5.0
-offset_bottom = 30.0
+offset_bottom = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SensorDer" unique_id=343561785]
 shape = SubResource("RectangleShape2D_adcir")
 
 [node name="SensorIzq" type="Area2D" parent="." unique_id=885106402]
-position = Vector2(160, 300)
+position = Vector2(160, 325)
 script = ExtResource("3_epypp")
 VariablePLC = "MAIN.Carro.i_FinalCarreraIzquierda"
 
 [node name="ColorRect" type="ColorRect" parent="SensorIzq" unique_id=1291226739]
 offset_left = -5.0
-offset_top = -30.0
+offset_top = -10.0
 offset_right = 5.0
-offset_bottom = 30.0
+offset_bottom = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SensorIzq" unique_id=1081153361]
 shape = SubResource("RectangleShape2D_adcir")
