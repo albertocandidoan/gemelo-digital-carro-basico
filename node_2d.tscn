@@ -54,3 +54,18 @@ offset_bottom = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SensorIzq" unique_id=1081153361]
 shape = SubResource("RectangleShape2D_adcir")
+
+[node name="BotonReconectar" type="Button" parent="." unique_id=1973272352]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 600.0
+offset_right = 116.0
+offset_bottom = 631.0
+text = "Reconectar"
+
+[node name="EstadoConexion" type="Label" parent="." unique_id=724897107]
+unique_name_in_owner = true
+offset_left = 20.0
+offset_top = 575.0
+offset_right = 60.0
+offset_bottom = 598.0
