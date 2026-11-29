@@ -6,6 +6,7 @@ public partial class Carro_Basico : Node2D
 {
 	private AdsClient _client;
 	private bool _conectado;
+	private double _tiempoComprobacion;
 
 	private Movimiento_Carro _carro;
 	private Sensor _sensorIzq;
@@ -115,6 +116,20 @@ public partial class Carro_Basico : Node2D
 		
 		try
 		{
+			// Comprobar cada 0,5 s que el PLC sigue en Run
+			_tiempoComprobacion += delta;
+			if (_tiempoComprobacion >= 0.5)
+			{
+				_tiempoComprobacion = 0;
+				var estado = _client.ReadState();
+				if (estado.AdsState != AdsState.Run)
+				{
+					GD.PrintErr($"El PLC ha dejado de estar en Run ({estado.AdsState})");
+					Desconectar();
+					return;
+				}
+			}
+			
 			_carro.MarchaIzq = (bool)_client.ReadAny(_hMarchaIzq, typeof(bool));
 			_carro.MarchaDer = (bool)_client.ReadAny(_hMarchaDer, typeof(bool));
 			_ledMarcha.Encendido = (bool)_client.ReadAny(_hLamparaMarcha, typeof(bool));
