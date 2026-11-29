@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dbk1rx1kkqa00" path="res://Movimiento_Carro.cs" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://bkkwqlmnaj18w" path="res://Sensor.cs" id="3_epypp"]
 [ext_resource type="Script" uid="uid://dk42qoa24h36o" path="res://Pulsador.cs" id="4_0hol4"]
+[ext_resource type="Script" uid="uid://bmfe0b0jf5qu2" path="res://Led.cs" id="4_q6r6c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
 size = Vector2(80, 40)
@@ -12,6 +13,29 @@ size = Vector2(80, 40)
 size = Vector2(10, 20)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adcir"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhyen"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6r6c"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdubu"]
+bg_color = Color(0.99607843, 0.8039216, 0.101960786, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d21ai"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj586"]
+bg_color = Color(0.99607843, 0.8039216, 0.101960786, 1)
 
 [node name="Escena_Carro_Basico" type="Node2D" unique_id=1539808760]
 script = ExtResource("1_wtcfe")
@@ -81,6 +105,7 @@ theme_override_constants/separation = 12
 [node name="Título" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=1278838877]
 layout_mode = 2
 text = "Carro"
+horizontal_alignment = 1
 
 [node name="FilaSuperior" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=1728023213]
 layout_mode = 2
@@ -94,13 +119,26 @@ layout_mode = 2
 
 [node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionPanel/VBoxContainer" unique_id=534153781]
 layout_mode = 2
-text = "Panel
-"
+text = "Panel"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LedMarcha" type="Panel" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionPanel/VBoxContainer" unique_id=1230733115]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_jhyen")
+script = ExtResource("4_q6r6c")
+VariablePLC = "MAIN.Carro.o_LamparaMarcha"
 
 [node name="PulsadorMarcha" type="Button" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionPanel/VBoxContainer" unique_id=2102641384]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_q6r6c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kdubu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
 text = "Marcha"
 script = ExtResource("4_0hol4")
 VariablePLC = "MAIN.Carro.i_PulsadorMarcha"
@@ -118,6 +156,8 @@ layout_mode = 2
 [node name="BotonReconectar" type="Button" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaInferior/SeccionConexion/HBoxContainer" unique_id=1973272352]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_d21ai")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rj586")
 text = "Reconectar"
 
 [node name="EstadoConexion" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaInferior/SeccionConexion/HBoxContainer" unique_id=724897107]

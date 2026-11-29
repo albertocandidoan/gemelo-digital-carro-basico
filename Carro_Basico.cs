@@ -11,22 +11,30 @@ public partial class Carro_Basico : Node2D
 	private Sensor _sensorIzq;
 	private Sensor _sensorDer;
 	
+	private Pulsador _pulsadorMarcha;   
+	private Led _ledMarcha;             
+	
 	private Button _botonReconectar;
 	private Label  _estadoConexion;
 	
 	// Salidas del PLC
 	private uint _hMarchaIzq;
 	private uint _hMarchaDer;
+	private uint _hLamparaMarcha;
 	
 	// Entradas del PLC
 	private uint _hFinalCarreraIzq;
 	private uint _hFinalCarreraDer;
+	private uint _hPulsadorMarcha;
 
 	public override void _Ready()
 	{
 		_carro = GetNode<Movimiento_Carro>("Carro");
 		_sensorIzq = GetNode<Sensor>("SensorIzq");
 		_sensorDer = GetNode<Sensor>("SensorDer");
+		
+		_pulsadorMarcha  = GetNode<Pulsador>("%PulsadorMarcha");
+		_ledMarcha       = GetNode<Led>("%LedMarcha");
 		
 		_botonReconectar = GetNode<Button>("%BotonReconectar");
 		_estadoConexion  = GetNode<Label>("%EstadoConexion");
@@ -49,9 +57,11 @@ public partial class Carro_Basico : Node2D
 				
 			_hMarchaIzq = _client.CreateVariableHandle("MAIN.Carro.o_MarchaIzquierda");
 			_hMarchaDer = _client.CreateVariableHandle("MAIN.Carro.o_MarchaDerecha");
+			_hLamparaMarcha   = _client.CreateVariableHandle(_ledMarcha.VariablePLC);
 		
 			_hFinalCarreraIzq = _client.CreateVariableHandle(_sensorIzq.VariablePLC);
 			_hFinalCarreraDer = _client.CreateVariableHandle(_sensorDer.VariablePLC);
+			_hPulsadorMarcha  = _client.CreateVariableHandle(_pulsadorMarcha.VariablePLC);
 				
 			_conectado = true;
 			ActualizarEstado();
@@ -69,6 +79,7 @@ public partial class Carro_Basico : Node2D
 		_conectado = false;
 		_carro.MarchaIzq= false;
 		_carro.MarchaDer = false;
+		_ledMarcha.Encendido = false;
 		
 		if (_client != null)
 		{
@@ -76,8 +87,10 @@ public partial class Carro_Basico : Node2D
 			{
 				if (_hMarchaIzq != 0)       _client.DeleteVariableHandle(_hMarchaIzq);
 				if (_hMarchaDer != 0)       _client.DeleteVariableHandle(_hMarchaDer);
+				if (_hLamparaMarcha != 0)   _client.DeleteVariableHandle(_hLamparaMarcha);
 				if (_hFinalCarreraIzq != 0) _client.DeleteVariableHandle(_hFinalCarreraIzq);
 				if (_hFinalCarreraDer != 0) _client.DeleteVariableHandle(_hFinalCarreraDer);
+				if (_hPulsadorMarcha != 0)  _client.DeleteVariableHandle(_hPulsadorMarcha);
 			}
 			catch { }
 			
@@ -85,7 +98,8 @@ public partial class Carro_Basico : Node2D
 			_client = null;
 		}
 		
-		_hMarchaIzq = _hMarchaDer = _hFinalCarreraIzq = _hFinalCarreraDer = 0;
+		_hMarchaIzq = _hMarchaDer = _hLamparaMarcha = 0;
+		_hFinalCarreraIzq = _hFinalCarreraDer = _hPulsadorMarcha = 0;
 		ActualizarEstado();
 	}
 	
@@ -103,9 +117,11 @@ public partial class Carro_Basico : Node2D
 		{
 			_carro.MarchaIzq = (bool)_client.ReadAny(_hMarchaIzq, typeof(bool));
 			_carro.MarchaDer = (bool)_client.ReadAny(_hMarchaDer, typeof(bool));
+			_ledMarcha.Encendido = (bool)_client.ReadAny(_hLamparaMarcha, typeof(bool));
 		
 			_client.WriteAny(_hFinalCarreraIzq, _sensorIzq.Activo);
 			_client.WriteAny(_hFinalCarreraDer, _sensorDer.Activo);
+			_client.WriteAny(_hPulsadorMarcha, _pulsadorMarcha.Activo);
 		}
 		catch (System.Exception e)
 		{
