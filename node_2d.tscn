@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b1hkrwqq5en6t" path="res://Carro_Basico.cs" id="1_wtcfe"]
 [ext_resource type="Script" uid="uid://dbk1rx1kkqa00" path="res://Movimiento_Carro.cs" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://bkkwqlmnaj18w" path="res://Sensor.cs" id="3_epypp"]
+[ext_resource type="Script" uid="uid://dk42qoa24h36o" path="res://Pulsador.cs" id="4_0hol4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
 size = Vector2(80, 40)
@@ -95,6 +96,14 @@ layout_mode = 2
 layout_mode = 2
 text = "Panel
 "
+
+[node name="PulsadorMarcha" type="Button" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionPanel/VBoxContainer" unique_id=2102641384]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "Marcha"
+script = ExtResource("4_0hol4")
+VariablePLC = "MAIN.Carro.i_PulsadorMarcha"
 
 [node name="FilaInferior" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=534612782]
 layout_mode = 2
