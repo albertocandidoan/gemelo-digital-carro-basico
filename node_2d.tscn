@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bkkwqlmnaj18w" path="res://Sensor.cs" id="3_epypp"]
 [ext_resource type="Script" uid="uid://dk42qoa24h36o" path="res://Pulsador.cs" id="4_0hol4"]
 [ext_resource type="Script" uid="uid://bmfe0b0jf5qu2" path="res://Led.cs" id="4_q6r6c"]
+[ext_resource type="Script" uid="uid://cd180mrapab6a" path="res://EntradaNumerica.cs" id="6_d21ai"]
+[ext_resource type="Script" uid="uid://b35v3175dbjh4" path="res://Indicador.cs" id="7_rj586"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
 size = Vector2(80, 40)
@@ -30,6 +32,8 @@ bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdubu"]
 bg_color = Color(0.99607843, 0.8039216, 0.101960786, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mi5mh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d21ai"]
 bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
@@ -142,6 +146,41 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
 text = "Marcha"
 script = ExtResource("4_0hol4")
 VariablePLC = "MAIN.Carro.i_PulsadorMarcha"
+
+[node name="SeccionManiobras" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior" unique_id=2003830262]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionManiobras" unique_id=497467863]
+layout_mode = 2
+columns = 2
+
+[node name="Totales" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionManiobras/GridContainer" unique_id=801983154]
+layout_mode = 2
+text = "Totales"
+
+[node name="ManiobrasTotales" type="SpinBox" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionManiobras/GridContainer" unique_id=1205299127]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+rounded = true
+alignment = 1
+script = ExtResource("6_d21ai")
+VariablePLC = "MAIN.Carro.ManiobrasTotales"
+
+[node name="Pendientes" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionManiobras/GridContainer" unique_id=1130450047]
+layout_mode = 2
+text = "Pendientes"
+
+[node name="ManiobrasPendientes" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionManiobras/GridContainer" unique_id=243200751]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mi5mh")
+horizontal_alignment = 1
+script = ExtResource("7_rj586")
+VariablePLC = "MAIN.Carro.ManiobrasPendientes"
 
 [node name="FilaInferior" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=534612782]
 layout_mode = 2

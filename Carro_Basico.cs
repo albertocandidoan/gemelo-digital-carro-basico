@@ -4,10 +4,12 @@ using TwinCAT.Ads;
 
 public partial class Carro_Basico : Node2D
 {
+	// Variables de conexión con PLC
 	private AdsClient _client;
 	private bool _conectado;
 	private double _tiempoComprobacion;
 
+	// Variables de elementos en GODOT
 	private Movimiento_Carro _carro;
 	private Sensor _sensorIzq;
 	private Sensor _sensorDer;
@@ -18,15 +20,24 @@ public partial class Carro_Basico : Node2D
 	private Button _botonReconectar;
 	private Label  _estadoConexion;
 	
+	private EntradaNumerica _maniobrasTotales;
+	private Indicador _maniobrasPendientes;
+	
 	// Salidas del PLC
 	private uint _hMarchaIzq;
 	private uint _hMarchaDer;
 	private uint _hLamparaMarcha;
 	
+	// Pseudosalidas del PLC
+	private uint _hManiobrasPendientes;
+	
 	// Entradas del PLC
 	private uint _hFinalCarreraIzq;
 	private uint _hFinalCarreraDer;
 	private uint _hPulsadorMarcha;
+	
+	// Pseudoentradas del PLC
+	private uint _hManiobrasTotales;
 
 	public override void _Ready()
 	{
@@ -39,6 +50,9 @@ public partial class Carro_Basico : Node2D
 		
 		_botonReconectar = GetNode<Button>("%BotonReconectar");
 		_estadoConexion  = GetNode<Label>("%EstadoConexion");
+		
+		_maniobrasTotales    = GetNode<EntradaNumerica>("%ManiobrasTotales");
+		_maniobrasPendientes = GetNode<Indicador>("%ManiobrasPendientes");
 		
 		_botonReconectar.Pressed += Conectar;
 		Conectar();
@@ -55,15 +69,29 @@ public partial class Carro_Basico : Node2D
 			var estado = _client.ReadState();
 			if (estado.AdsState != AdsState.Run)
 				throw new System.Exception($"el PLC no está en Run ({estado.AdsState})");
-				
+			
+			// Salidas del PLC
 			_hMarchaIzq = _client.CreateVariableHandle("MAIN.Carro.o_MarchaIzquierda");
 			_hMarchaDer = _client.CreateVariableHandle("MAIN.Carro.o_MarchaDerecha");
 			_hLamparaMarcha   = _client.CreateVariableHandle(_ledMarcha.VariablePLC);
-		
+			
+			// Pseudosalidas del PLC
+			_hManiobrasPendientes = _client.CreateVariableHandle(_maniobrasPendientes.VariablePLC);
+			
+			// Entradas del PLC
 			_hFinalCarreraIzq = _client.CreateVariableHandle(_sensorIzq.VariablePLC);
 			_hFinalCarreraDer = _client.CreateVariableHandle(_sensorDer.VariablePLC);
 			_hPulsadorMarcha  = _client.CreateVariableHandle(_pulsadorMarcha.VariablePLC);
+			
+			// Pseudoentradas del PLC
+			_hManiobrasTotales = _client.CreateVariableHandle(_maniobrasTotales.VariablePLC);
 				
+			// Campos del PLC para Maniobras
+			ushort totales = (ushort)_client.ReadAny(_hManiobrasTotales, typeof(ushort));
+			_maniobrasTotales.SetValueNoSignal(totales);
+			_maniobrasTotales.MarcarEnviado();
+			
+			
 			_conectado = true;
 			ActualizarEstado();
 			GD.Print("Conectado a TwinCAT");
@@ -81,6 +109,7 @@ public partial class Carro_Basico : Node2D
 		_carro.MarchaIzq= false;
 		_carro.MarchaDer = false;
 		_ledMarcha.Encendido = false;
+		_maniobrasPendientes.SinDato();
 		
 		if (_client != null)
 		{
@@ -89,9 +118,11 @@ public partial class Carro_Basico : Node2D
 				if (_hMarchaIzq != 0)       _client.DeleteVariableHandle(_hMarchaIzq);
 				if (_hMarchaDer != 0)       _client.DeleteVariableHandle(_hMarchaDer);
 				if (_hLamparaMarcha != 0)   _client.DeleteVariableHandle(_hLamparaMarcha);
+				if (_hManiobrasPendientes != 0)   _client.DeleteVariableHandle(_hManiobrasPendientes);
 				if (_hFinalCarreraIzq != 0) _client.DeleteVariableHandle(_hFinalCarreraIzq);
 				if (_hFinalCarreraDer != 0) _client.DeleteVariableHandle(_hFinalCarreraDer);
 				if (_hPulsadorMarcha != 0)  _client.DeleteVariableHandle(_hPulsadorMarcha);
+				if (_hManiobrasTotales != 0)  _client.DeleteVariableHandle(_hManiobrasTotales);
 			}
 			catch { }
 			
@@ -130,13 +161,23 @@ public partial class Carro_Basico : Node2D
 				}
 			}
 			
+			// PLC -> Godot
 			_carro.MarchaIzq = (bool)_client.ReadAny(_hMarchaIzq, typeof(bool));
 			_carro.MarchaDer = (bool)_client.ReadAny(_hMarchaDer, typeof(bool));
 			_ledMarcha.Encendido = (bool)_client.ReadAny(_hLamparaMarcha, typeof(bool));
-		
+			ushort pendientes    = (ushort)_client.ReadAny(_hManiobrasPendientes, typeof(ushort));
+			_maniobrasPendientes.Mostrar(pendientes);
+			
+			// Godot -> PLC
 			_client.WriteAny(_hFinalCarreraIzq, _sensorIzq.Activo);
 			_client.WriteAny(_hFinalCarreraDer, _sensorDer.Activo);
 			_client.WriteAny(_hPulsadorMarcha, _pulsadorMarcha.Activo);
+			
+			if (_maniobrasTotales.Modificado)
+			{
+				_client.WriteAny(_hManiobrasTotales, (ushort)_maniobrasTotales.Value);
+				_maniobrasTotales.MarcarEnviado();
+			}
 		}
 		catch (System.Exception e)
 		{
