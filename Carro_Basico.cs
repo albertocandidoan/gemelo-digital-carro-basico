@@ -130,8 +130,8 @@ public partial class Carro_Basico : Node2D
 			_client = null;
 		}
 		
-		_hMarchaIzq = _hMarchaDer = _hLamparaMarcha = 0;
-		_hFinalCarreraIzq = _hFinalCarreraDer = _hPulsadorMarcha = 0;
+		_hMarchaIzq = _hMarchaDer = _hLamparaMarcha = _hManiobrasPendientes = 0;
+		_hFinalCarreraIzq = _hFinalCarreraDer = _hPulsadorMarcha = _hManiobrasTotales = 0;
 		ActualizarEstado();
 	}
 	
