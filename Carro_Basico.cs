@@ -15,7 +15,9 @@ public partial class Carro_Basico : Node2D
 	private Sensor _sensorDer;
 	
 	private Pulsador _pulsadorMarcha;   
-	private Led _ledMarcha;             
+	private Led _ledMarcha;
+	private Led _ledIzq;
+	private Led _ledDer;           
 	
 	private Button _botonReconectar;
 	private Label  _estadoConexion;
@@ -51,6 +53,8 @@ public partial class Carro_Basico : Node2D
 		
 		_pulsadorMarcha  = GetNode<Pulsador>("%PulsadorMarcha");
 		_ledMarcha       = GetNode<Led>("%LedMarcha");
+		_ledIzq = GetNode<Led>("%LedIzq");
+		_ledDer = GetNode<Led>("%LedDer");
 		
 		_botonReconectar = GetNode<Button>("%BotonReconectar");
 		_estadoConexion  = GetNode<Label>("%EstadoConexion");
@@ -122,6 +126,8 @@ public partial class Carro_Basico : Node2D
 		_carro.MarchaIzq= false;
 		_carro.MarchaDer = false;
 		_ledMarcha.Encendido = false;
+		_ledIzq.Encendido = false;
+		_ledDer.Encendido = false;
 		_maniobrasPendientes.SinDato();
 		_tiempoPendiente.SinDato();
 		
@@ -182,6 +188,8 @@ public partial class Carro_Basico : Node2D
 			_carro.MarchaIzq = (bool)_client.ReadAny(_hMarchaIzq, typeof(bool));
 			_carro.MarchaDer = (bool)_client.ReadAny(_hMarchaDer, typeof(bool));
 			_ledMarcha.Encendido = (bool)_client.ReadAny(_hLamparaMarcha, typeof(bool));
+			_ledIzq.Encendido = _carro.MarchaIzq;
+			_ledDer.Encendido = _carro.MarchaDer;
 			ushort pendientes    = (ushort)_client.ReadAny(_hManiobrasPendientes, typeof(ushort));
 			_maniobrasPendientes.Mostrar(pendientes);
 			uint pendienteMs = (uint)_client.ReadAny(_hTiempoPendiente, typeof(uint));
