@@ -182,6 +182,39 @@ horizontal_alignment = 1
 script = ExtResource("7_rj586")
 VariablePLC = "MAIN.Carro.ManiobrasPendientes"
 
+[node name="SeccionTiempos" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior" unique_id=619784925]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionTiempos" unique_id=2041703146]
+layout_mode = 2
+columns = 2
+
+[node name="Espera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionTiempos/GridContainer" unique_id=198002783]
+layout_mode = 2
+text = "Espera"
+
+[node name="TiempoEspera" type="SpinBox" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionTiempos/GridContainer" unique_id=2127228929]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+max_value = 60.0
+step = 0.001
+custom_arrow_step = 0.1
+script = ExtResource("6_d21ai")
+VariablePLC = "MAIN.Carro.TiempoEspera"
+
+[node name="Pendiente" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionTiempos/GridContainer" unique_id=1888188142]
+layout_mode = 2
+text = "Pendiente"
+
+[node name="TiempoPendiente" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaSuperior/SeccionTiempos/GridContainer" unique_id=1849552117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+script = ExtResource("7_rj586")
+VariablePLC = "MAIN.Carro.TiempoPendiente"
+Sufijo = "s"
+
 [node name="FilaInferior" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=534612782]
 layout_mode = 2
 theme_override_constants/separation = 12

@@ -22,6 +22,8 @@ public partial class Carro_Basico : Node2D
 	
 	private EntradaNumerica _maniobrasTotales;
 	private Indicador _maniobrasPendientes;
+	private EntradaNumerica _tiempoEspera;
+	private Indicador _tiempoPendiente;
 	
 	// Salidas del PLC
 	private uint _hMarchaIzq;
@@ -30,6 +32,7 @@ public partial class Carro_Basico : Node2D
 	
 	// Pseudosalidas del PLC
 	private uint _hManiobrasPendientes;
+	private uint _hTiempoPendiente;
 	
 	// Entradas del PLC
 	private uint _hFinalCarreraIzq;
@@ -38,6 +41,7 @@ public partial class Carro_Basico : Node2D
 	
 	// Pseudoentradas del PLC
 	private uint _hManiobrasTotales;
+	private uint _hTiempoEspera;
 
 	public override void _Ready()
 	{
@@ -53,6 +57,9 @@ public partial class Carro_Basico : Node2D
 		
 		_maniobrasTotales    = GetNode<EntradaNumerica>("%ManiobrasTotales");
 		_maniobrasPendientes = GetNode<Indicador>("%ManiobrasPendientes");
+		
+		_tiempoEspera    = GetNode<EntradaNumerica>("%TiempoEspera");
+		_tiempoPendiente = GetNode<Indicador>("%TiempoPendiente");
 		
 		_botonReconectar.Pressed += Conectar;
 		Conectar();
@@ -77,7 +84,8 @@ public partial class Carro_Basico : Node2D
 			
 			// Pseudosalidas del PLC
 			_hManiobrasPendientes = _client.CreateVariableHandle(_maniobrasPendientes.VariablePLC);
-			
+			_hTiempoPendiente = _client.CreateVariableHandle(_tiempoPendiente.VariablePLC);
+
 			// Entradas del PLC
 			_hFinalCarreraIzq = _client.CreateVariableHandle(_sensorIzq.VariablePLC);
 			_hFinalCarreraDer = _client.CreateVariableHandle(_sensorDer.VariablePLC);
@@ -85,12 +93,17 @@ public partial class Carro_Basico : Node2D
 			
 			// Pseudoentradas del PLC
 			_hManiobrasTotales = _client.CreateVariableHandle(_maniobrasTotales.VariablePLC);
-				
+			_hTiempoEspera    = _client.CreateVariableHandle(_tiempoEspera.VariablePLC);
+
 			// Campos del PLC para Maniobras
 			ushort totales = (ushort)_client.ReadAny(_hManiobrasTotales, typeof(ushort));
 			_maniobrasTotales.SetValueNoSignal(totales);
 			_maniobrasTotales.MarcarEnviado();
 			
+			// Campos del PLC para Tiempos
+			uint esperaMs = (uint)_client.ReadAny(_hTiempoEspera, typeof(uint));
+			_tiempoEspera.SetValueNoSignal(esperaMs / 1000.0);
+			_tiempoEspera.MarcarEnviado();
 			
 			_conectado = true;
 			ActualizarEstado();
@@ -110,6 +123,7 @@ public partial class Carro_Basico : Node2D
 		_carro.MarchaDer = false;
 		_ledMarcha.Encendido = false;
 		_maniobrasPendientes.SinDato();
+		_tiempoPendiente.SinDato();
 		
 		if (_client != null)
 		{
@@ -123,6 +137,8 @@ public partial class Carro_Basico : Node2D
 				if (_hFinalCarreraDer != 0) _client.DeleteVariableHandle(_hFinalCarreraDer);
 				if (_hPulsadorMarcha != 0)  _client.DeleteVariableHandle(_hPulsadorMarcha);
 				if (_hManiobrasTotales != 0)  _client.DeleteVariableHandle(_hManiobrasTotales);
+				if (_hTiempoPendiente != 0) _client.DeleteVariableHandle(_hTiempoPendiente);
+				if (_hTiempoEspera != 0)    _client.DeleteVariableHandle(_hTiempoEspera);
 			}
 			catch { }
 			
@@ -132,6 +148,7 @@ public partial class Carro_Basico : Node2D
 		
 		_hMarchaIzq = _hMarchaDer = _hLamparaMarcha = _hManiobrasPendientes = 0;
 		_hFinalCarreraIzq = _hFinalCarreraDer = _hPulsadorMarcha = _hManiobrasTotales = 0;
+		_hTiempoPendiente = _hTiempoEspera = 0;
 		ActualizarEstado();
 	}
 	
@@ -167,6 +184,8 @@ public partial class Carro_Basico : Node2D
 			_ledMarcha.Encendido = (bool)_client.ReadAny(_hLamparaMarcha, typeof(bool));
 			ushort pendientes    = (ushort)_client.ReadAny(_hManiobrasPendientes, typeof(ushort));
 			_maniobrasPendientes.Mostrar(pendientes);
+			uint pendienteMs = (uint)_client.ReadAny(_hTiempoPendiente, typeof(uint));
+			_tiempoPendiente.Mostrar($"{pendienteMs / 1000.0:0.000}");
 			
 			// Godot -> PLC
 			_client.WriteAny(_hFinalCarreraIzq, _sensorIzq.Activo);
@@ -177,6 +196,13 @@ public partial class Carro_Basico : Node2D
 			{
 				_client.WriteAny(_hManiobrasTotales, (ushort)_maniobrasTotales.Value);
 				_maniobrasTotales.MarcarEnviado();
+			}
+			
+			if (_tiempoEspera.Modificado)
+			{
+				uint ms = (uint)System.Math.Round(_tiempoEspera.Value * 1000);
+				_client.WriteAny(_hTiempoEspera, ms);
+				_tiempoEspera.MarcarEnviado();
 			}
 		}
 		catch (System.Exception e)
