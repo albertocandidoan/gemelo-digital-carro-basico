@@ -47,9 +47,9 @@ public partial class Carro_Basico : Node2D
 
 	public override void _Ready()
 	{
-		_carro = GetNode<Movimiento_Carro>("Carro");
-		_sensorIzq = GetNode<Sensor>("SensorIzq");
-		_sensorDer = GetNode<Sensor>("SensorDer");
+		_carro = GetNode<Movimiento_Carro>("%Carro");
+		_sensorIzq = GetNode<Sensor>("%SensorIzq");
+		_sensorDer = GetNode<Sensor>("%SensorDer");
 		
 		_pulsadorMarcha  = GetNode<Pulsador>("%PulsadorMarcha");
 		_ledMarcha       = GetNode<Led>("%LedMarcha");

@@ -1,0 +1,85 @@
+[gd_resource type="Theme" format=3 uid="uid://camfacodyi6ep"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdnh3"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oubo8"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4v171"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_wix0s"]
+variation_embolden = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a1236"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai2u6"]
+bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mwr4"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn48e"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yg6go"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7p4uy"]
+content_margin_left = 1.0
+content_margin_top = 1.0
+content_margin_right = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[resource]
+BotonPulsador/base_type = &"Button"
+BotonPulsador/colors/font_color = Color(0, 0, 0, 1)
+BotonPulsador/colors/font_focus_color = Color(0, 0, 0, 1)
+BotonPulsador/colors/font_hover_color = Color(0, 0, 0, 1)
+BotonPulsador/colors/font_pressed_color = Color(0, 0, 0, 1)
+BotonPulsador/styles/hover = SubResource("StyleBoxFlat_fdnh3")
+BotonPulsador/styles/normal = SubResource("StyleBoxFlat_oubo8")
+BotonPulsador/styles/pressed = SubResource("StyleBoxFlat_4v171")
+Cabecera/base_type = &"Label"
+Cabecera/colors/font_color = Color(1, 1, 1, 1)
+Cabecera/font_sizes/font_size = 16
+Cabecera/fonts/font = SubResource("FontVariation_wix0s")
+Cabecera/styles/normal = SubResource("StyleBoxFlat_a1236")
+CampoLectura/base_type = &"Label"
+CampoLectura/colors/font_color = Color(0, 0, 0, 1)
+CampoLectura/styles/normal = SubResource("StyleBoxFlat_ai2u6")
+Cuerpo/base_type = &"MarginContainer"
+Cuerpo/constants/margin_bottom = 6
+Cuerpo/constants/margin_left = 6
+Cuerpo/constants/margin_right = 6
+Cuerpo/constants/margin_top = 0
+EstiloLed/base_type = &"Panel"
+EstiloLed/styles/panel = SubResource("StyleBoxFlat_1mwr4")
+EtiquetaCampo/base_type = &"Label"
+EtiquetaCampo/colors/font_color = Color(1, 1, 1, 1)
+EtiquetaCampo/styles/normal = SubResource("StyleBoxFlat_nn48e")
+GridContainer/constants/h_separation = 6
+GridContainer/constants/v_separation = 6
+HBoxContainer/constants/separation = 6
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/styles/normal = SubResource("StyleBoxFlat_yg6go")
+Seccion/base_type = &"PanelContainer"
+Seccion/styles/panel = SubResource("StyleBoxFlat_7p4uy")
+TextoLed/base_type = &"Label"
+TextoLed/colors/font_color = Color(0, 0, 0, 1)
+VBoxContainer/constants/separation = 6

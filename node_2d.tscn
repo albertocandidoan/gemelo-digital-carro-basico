@@ -5,63 +5,21 @@
 [ext_resource type="Script" uid="uid://bkkwqlmnaj18w" path="res://Sensor.cs" id="3_epypp"]
 [ext_resource type="Script" uid="uid://dk42qoa24h36o" path="res://Pulsador.cs" id="4_0hol4"]
 [ext_resource type="Script" uid="uid://bmfe0b0jf5qu2" path="res://Led.cs" id="4_q6r6c"]
+[ext_resource type="Theme" uid="uid://camfacodyi6ep" path="res://estilos/panel_control.tres" id="4_rj586"]
 [ext_resource type="Script" uid="uid://cd180mrapab6a" path="res://EntradaNumerica.cs" id="6_d21ai"]
 [ext_resource type="Script" uid="uid://b35v3175dbjh4" path="res://Indicador.cs" id="7_rj586"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
-size = Vector2(80, 40)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_adcir"]
-size = Vector2(10, 20)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_adcir"]
 bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
 
-[sub_resource type="FontVariation" id="FontVariation_ir8iy"]
+[sub_resource type="FontVariation" id="FontVariation_lr1e0"]
 variation_embolden = 0.8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4d7sh"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wkm44"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-
-[sub_resource type="FontVariation" id="FontVariation_x0ka3"]
-variation_embolden = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqns4"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhyen"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6r6c"]
-bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdubu"]
 bg_color = Color(0.99607843, 0.8039216, 0.101960786, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88asu"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5n3f"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6r6c"]
+bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0h7mo"]
 bg_color = Color(1, 1, 1, 1)
@@ -70,30 +28,6 @@ bg_color = Color(1, 1, 1, 1)
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/styles/normal = SubResource("StyleBoxFlat_0h7mo")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv31d"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mi5mh"]
-bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2135"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1p5jm"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj586"]
 bg_color = Color(1, 1, 1, 1)
 
@@ -101,213 +35,148 @@ bg_color = Color(1, 1, 1, 1)
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/styles/normal = SubResource("StyleBoxFlat_rj586")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1pk3c"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir8iy"]
-bg_color = Color(0.7529412, 0.7529412, 0.7529412, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eek7n"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11p0y"]
+bg_color = Color(0, 0.5019608, 0.7529412, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l06w5"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(80, 40)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hgpwu"]
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj18u"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bccl"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_of2ef"]
-bg_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d21ai"]
-bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0ka3"]
-bg_color = Color(0.99607843, 0.8039216, 0.101960786, 1)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_adcir"]
+size = Vector2(10, 20)
 
 [node name="Escena_Carro_Basico" type="Node2D" unique_id=1539808760]
 script = ExtResource("1_wtcfe")
-
-[node name="Carro" type="Area2D" parent="." unique_id=1381119200]
-position = Vector2(200, 300)
-script = ExtResource("2_0e48y")
-
-[node name="ColorRect" type="ColorRect" parent="Carro" unique_id=1081764111]
-offset_left = -40.0
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-color = Color(2.695322e-06, 0.7927728, 0.85859853, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Carro" unique_id=636779644]
-shape = SubResource("RectangleShape2D_0hol4")
-
-[node name="SensorDer" type="Area2D" parent="." unique_id=1973784476]
-position = Vector2(700, 325)
-script = ExtResource("3_epypp")
-VariablePLC = "MAIN.Carro.i_FinalCarreraDerecha"
-
-[node name="ColorRect" type="ColorRect" parent="SensorDer" unique_id=435022696]
-offset_left = -5.0
-offset_top = -10.0
-offset_right = 5.0
-offset_bottom = 10.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorDer" unique_id=343561785]
-shape = SubResource("RectangleShape2D_adcir")
-
-[node name="SensorIzq" type="Area2D" parent="." unique_id=885106402]
-position = Vector2(160, 325)
-script = ExtResource("3_epypp")
-VariablePLC = "MAIN.Carro.i_FinalCarreraIzquierda"
-
-[node name="ColorRect" type="ColorRect" parent="SensorIzq" unique_id=1291226739]
-offset_left = -5.0
-offset_top = -10.0
-offset_right = 5.0
-offset_bottom = 10.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SensorIzq" unique_id=1081153361]
-shape = SubResource("RectangleShape2D_adcir")
 
 [node name="PanelControl" type="CanvasLayer" parent="." unique_id=509055885]
 
 [node name="FondoPanel" type="PanelContainer" parent="PanelControl" unique_id=284123631]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 63.0
-offset_bottom = 100.0
+offset_right = 620.0
+offset_bottom = 427.0
+theme = ExtResource("4_rj586")
 theme_override_styles/panel = SubResource("StyleBoxFlat_adcir")
 
-[node name="MargenesPanel" type="MarginContainer" parent="PanelControl/FondoPanel" unique_id=1061185400]
+[node name="Contenido" type="VBoxContainer" parent="PanelControl/FondoPanel" unique_id=1003826796]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
 
-[node name="Principal" type="VBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel" unique_id=687693800]
+[node name="Título" type="Label" parent="PanelControl/FondoPanel/Contenido" unique_id=1278838877]
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Título" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=1278838877]
-layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_ir8iy")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_4d7sh")
+theme_type_variation = &"Cabecera"
+theme_override_fonts/font = SubResource("FontVariation_lr1e0")
+theme_override_font_sizes/font_size = 20
 text = "Carro"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FilaControl" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=1728023213]
+[node name="MargenesPanel" type="MarginContainer" parent="PanelControl/FondoPanel/Contenido" unique_id=1061185400]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Principal" type="VBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel" unique_id=687693800]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="SeccionPanel" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl" unique_id=1818112453]
+[node name="FilaControl" type="HBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal" unique_id=1728023213]
+layout_mode = 2
+
+[node name="SeccionPanel" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl" unique_id=1818112453]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_wkm44")
+theme_type_variation = &"Seccion"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionPanel" unique_id=1942286144]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel" unique_id=1942286144]
 layout_mode = 2
 
-[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer" unique_id=534153781]
+[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer" unique_id=534153781]
 layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_x0ka3")
-theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+theme_type_variation = &"Cabecera"
 text = "Panel"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LedMarcha" type="Panel" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer" unique_id=1230733115]
+[node name="MarginContainer" type="MarginContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer" unique_id=2097132284]
+layout_mode = 2
+theme_type_variation = &"Cuerpo"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer/MarginContainer" unique_id=216780186]
+layout_mode = 2
+
+[node name="LedMarcha" type="Panel" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1230733115]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_jhyen")
+theme_type_variation = &"EstiloLed"
 script = ExtResource("4_q6r6c")
 VariablePLC = "MAIN.Carro.o_LamparaMarcha"
 ColorEncendido = Color(0.7529412, 0.015686275, 0.07058824, 1)
 ColorApagado = Color(0.5686275, 0.2, 0.22745098, 1)
 
-[node name="Label" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer/LedMarcha" unique_id=162327645]
+[node name="Label" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer/MarginContainer/VBoxContainer/LedMarcha" unique_id=162327645]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TextoLed"
 text = "Marcha"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PulsadorMarcha" type="Button" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer" unique_id=2102641384]
+[node name="PulsadorMarcha" type="Button" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionPanel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2102641384]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_q6r6c")
+theme_type_variation = &"BotonPulsador"
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kdubu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
 text = "Marcha"
 script = ExtResource("4_0hol4")
 VariablePLC = "MAIN.Carro.i_PulsadorMarcha"
 
-[node name="SeccionManiobras" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl" unique_id=2003830262]
+[node name="SeccionManiobras" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl" unique_id=2003830262]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_88asu")
+theme_type_variation = &"Seccion"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras" unique_id=592384456]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras" unique_id=592384456]
 layout_mode = 2
 
-[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer" unique_id=417513265]
+[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer" unique_id=417513265]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = SubResource("FontVariation_x0ka3")
-theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+theme_type_variation = &"Cabecera"
 text = "Maniobras"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer" unique_id=497467863]
+[node name="MarginContainer" type="MarginContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer" unique_id=1242668867]
+layout_mode = 2
+theme_type_variation = &"Cuerpo"
+
+[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/MarginContainer" unique_id=497467863]
 layout_mode = 2
 columns = 2
 
-[node name="Totales" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/GridContainer" unique_id=801983154]
+[node name="Totales" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/MarginContainer/GridContainer" unique_id=801983154]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_p5n3f")
+theme_type_variation = &"EtiquetaCampo"
 text = "Totales"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ManiobrasTotales" type="SpinBox" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/GridContainer" unique_id=1205299127]
+[node name="ManiobrasTotales" type="SpinBox" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/MarginContainer/GridContainer" unique_id=1205299127]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
@@ -319,53 +188,55 @@ alignment = 1
 script = ExtResource("6_d21ai")
 VariablePLC = "MAIN.Carro.ManiobrasTotales"
 
-[node name="Pendientes" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/GridContainer" unique_id=1130450047]
+[node name="Pendientes" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/MarginContainer/GridContainer" unique_id=1130450047]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_xv31d")
+theme_type_variation = &"EtiquetaCampo"
 text = "Pendientes"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ManiobrasPendientes" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/GridContainer" unique_id=243200751]
+[node name="ManiobrasPendientes" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionManiobras/VBoxContainer/MarginContainer/GridContainer" unique_id=243200751]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_mi5mh")
+theme_type_variation = &"CampoLectura"
 horizontal_alignment = 1
 script = ExtResource("7_rj586")
 VariablePLC = "MAIN.Carro.ManiobrasPendientes"
 
-[node name="SeccionTiempos" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl" unique_id=619784925]
+[node name="SeccionTiempos" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl" unique_id=619784925]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_h2135")
+theme_type_variation = &"Seccion"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos" unique_id=1655757159]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos" unique_id=1655757159]
 layout_mode = 2
 
-[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer" unique_id=602381285]
+[node name="Cabecera" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer" unique_id=602381285]
 layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_x0ka3")
-theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+theme_type_variation = &"Cabecera"
 text = "Tiempos"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer" unique_id=2041703146]
+[node name="MarginContainer" type="MarginContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer" unique_id=319491340]
+layout_mode = 2
+theme_type_variation = &"Cuerpo"
+
+[node name="GridContainer" type="GridContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/MarginContainer" unique_id=2041703146]
 layout_mode = 2
 columns = 2
 
-[node name="Espera" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/GridContainer" unique_id=198002783]
+[node name="Espera" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/MarginContainer/GridContainer" unique_id=198002783]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_1p5jm")
+theme_type_variation = &"EtiquetaCampo"
 text = "Espera"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TiempoEspera" type="SpinBox" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/GridContainer" unique_id=2127228929]
+[node name="TiempoEspera" type="SpinBox" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/MarginContainer/GridContainer" unique_id=2127228929]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
@@ -377,110 +248,195 @@ custom_arrow_step = 0.1
 script = ExtResource("6_d21ai")
 VariablePLC = "MAIN.Carro.TiempoEspera"
 
-[node name="Pendiente" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/GridContainer" unique_id=1888188142]
+[node name="Pendiente" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/MarginContainer/GridContainer" unique_id=1888188142]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_1pk3c")
+theme_type_variation = &"EtiquetaCampo"
 text = "Pendiente"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TiempoPendiente" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/GridContainer" unique_id=1849552117]
+[node name="TiempoPendiente" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl/SeccionTiempos/VBoxContainer/MarginContainer/GridContainer" unique_id=1849552117]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_ir8iy")
+theme_type_variation = &"CampoLectura"
 script = ExtResource("7_rj586")
 VariablePLC = "MAIN.Carro.TiempoPendiente"
 Sufijo = " s"
 
-[node name="FilaCarro" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=1543347708]
+[node name="FilaCarro" type="HBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal" unique_id=1543347708]
 layout_mode = 2
 
-[node name="SecionVacia" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro" unique_id=1733879058]
+[node name="SecionVacia" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro" unique_id=1733879058]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_eek7n")
+theme_type_variation = &"Seccion"
 
-[node name="SeccionCarro" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro" unique_id=1333699505]
+[node name="SeccionCarro" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro" unique_id=1333699505]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_l06w5")
+theme_type_variation = &"Seccion"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro" unique_id=1690258804]
+[node name="MarginContainer" type="MarginContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro" unique_id=319744275]
+layout_mode = 2
+theme_type_variation = &"Cuerpo"
+theme_override_constants/margin_top = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer" unique_id=1690258804]
 layout_mode = 2
 
-[node name="Carro" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro/HBoxContainer" unique_id=500189161]
+[node name="Carro" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer/HBoxContainer" unique_id=500189161]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_hgpwu")
+theme_type_variation = &"EtiquetaCampo"
 text = "Carro"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LedIzq" type="Panel" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro/HBoxContainer" unique_id=1876401217]
+[node name="LedIzq" type="Panel" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer/HBoxContainer" unique_id=1876401217]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mj18u")
+size_flags_horizontal = 6
+theme_type_variation = &"EstiloLed"
 script = ExtResource("4_q6r6c")
 VariablePLC = "MAIN.Carro.o_MarchaIzquierda"
 ColorEncendido = Color(0.7529412, 0.015686275, 0.07058824, 1)
 ColorApagado = Color(0.5686275, 0.2, 0.22745098, 1)
 
-[node name="Label" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro/HBoxContainer/LedIzq" unique_id=817362406]
-custom_minimum_size = Vector2(60, 30)
+[node name="Label" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer/HBoxContainer/LedIzq" unique_id=817362406]
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TextoLed"
 text = "◄"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LedDer" type="Panel" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro/HBoxContainer" unique_id=1940310981]
+[node name="LedDer" type="Panel" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer/HBoxContainer" unique_id=1940310981]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(40, 30)
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_5bccl")
+size_flags_horizontal = 6
+theme_type_variation = &"EstiloLed"
 script = ExtResource("4_q6r6c")
 VariablePLC = "MAIN.Carro.o_MarchaDerecha"
 ColorEncendido = Color(0.7529412, 0.015686275, 0.07058824, 1)
 ColorApagado = Color(0.5686275, 0.2, 0.22745098, 1)
 
-[node name="Label" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaCarro/SeccionCarro/HBoxContainer/LedDer" unique_id=1047850474]
-custom_minimum_size = Vector2(60, 30)
+[node name="Label" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro/SeccionCarro/MarginContainer/HBoxContainer/LedDer" unique_id=1047850474]
+custom_minimum_size = Vector2(100, 30)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TextoLed"
 text = "►"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FilaAuxiliar" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal" unique_id=534612782]
+[node name="SeccionPlanta" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal" unique_id=829327646]
+layout_mode = 2
+theme_type_variation = &"Seccion"
+theme_override_styles/panel = SubResource("StyleBoxFlat_11p0y")
+
+[node name="VistaPlanta" type="SubViewportContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta" unique_id=1261441087]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta" unique_id=1438869137]
+transparent_bg = true
+size = Vector2i(574, 150)
+
+[node name="Suelo" type="ColorRect" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport" unique_id=336483167]
+custom_minimum_size = Vector2(400, 4)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Carro" type="Area2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport" unique_id=1381119200]
+unique_name_in_owner = true
+position = Vector2(140, 85)
+script = ExtResource("2_0e48y")
+
+[node name="ColorRect" type="ColorRect" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/Carro" unique_id=1081764111]
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+color = Color(1, 0.5019608, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/Carro" unique_id=636779644]
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="SensorIzq" type="Area2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport" unique_id=885106402]
+unique_name_in_owner = true
+position = Vector2(100, 110)
+script = ExtResource("3_epypp")
+VariablePLC = "MAIN.Carro.i_FinalCarreraIzquierda"
+ColorActivo = Color(0.99607843, 0.8039216, 0.101960786, 1)
+ColorInactivo = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/SensorIzq" unique_id=1291226739]
+offset_left = -5.0
+offset_top = -10.0
+offset_right = 5.0
+offset_bottom = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/SensorIzq" unique_id=1081153361]
+shape = SubResource("RectangleShape2D_adcir")
+
+[node name="SensorDer" type="Area2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport" unique_id=1973784476]
+unique_name_in_owner = true
+position = Vector2(475, 110)
+script = ExtResource("3_epypp")
+VariablePLC = "MAIN.Carro.i_FinalCarreraDerecha"
+ColorActivo = Color(0.99607843, 0.8039216, 0.101960786, 1)
+ColorInactivo = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/SensorDer" unique_id=435022696]
+offset_left = -5.0
+offset_top = -10.0
+offset_right = 5.0
+offset_bottom = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/SeccionPlanta/VistaPlanta/SubViewport/SensorDer" unique_id=343561785]
+shape = SubResource("RectangleShape2D_adcir")
+
+[node name="FilaAuxiliar" type="HBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal" unique_id=534612782]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="SeccionConexion" type="PanelContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaAuxiliar" unique_id=60583729]
+[node name="SeccionConexion" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaAuxiliar" unique_id=60583729]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_of2ef")
+theme_type_variation = &"Seccion"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion" unique_id=690522611]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion" unique_id=690522611]
 layout_mode = 2
 
-[node name="BotonReconectar" type="Button" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion/HBoxContainer" unique_id=1973272352]
+[node name="BotonReconectar" type="Button" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion/HBoxContainer" unique_id=1973272352]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_d21ai")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_x0ka3")
+theme_type_variation = &"BotonPulsador"
 text = "Reconectar"
 
-[node name="EstadoConexion" type="Label" parent="PanelControl/FondoPanel/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion/HBoxContainer" unique_id=724897107]
+[node name="EstadoConexion" type="Label" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaAuxiliar/SeccionConexion/HBoxContainer" unique_id=724897107]
 unique_name_in_owner = true
 layout_mode = 2
