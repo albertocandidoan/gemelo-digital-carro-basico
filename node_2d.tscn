@@ -87,7 +87,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 
 [node name="SeccionPanel" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaControl" unique_id=1818112453]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(144, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Seccion"
@@ -113,7 +113,6 @@ layout_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_type_variation = &"EstiloLed"
 script = ExtResource("4_q6r6c")
 VariablePLC = "MAIN.Carro.o_LamparaMarcha"
@@ -136,7 +135,6 @@ vertical_alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_type_variation = &"BotonPulsador"
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kdubu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
@@ -269,7 +267,7 @@ Sufijo = " s"
 layout_mode = 2
 
 [node name="SecionVacia" type="PanelContainer" parent="PanelControl/FondoPanel/Contenido/MargenesPanel/Principal/FilaCarro" unique_id=1733879058]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(144, 0)
 layout_mode = 2
 theme_type_variation = &"Seccion"
 

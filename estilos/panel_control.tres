@@ -2,12 +2,27 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdnh3"]
 bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oubo8"]
 bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4v171"]
 bg_color = Color(0.7764706, 0.6745098, 0.3254902, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_wix0s"]
 variation_embolden = 0.8
